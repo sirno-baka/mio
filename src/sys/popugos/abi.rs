@@ -1,4 +1,3 @@
-use core::arch::asm;
 use std::cmp;
 use std::io;
 use std::time::Duration;
@@ -113,47 +112,4 @@ fn cvt(result: i32) -> io::Result<i32> {
     }
 }
 
-#[inline]
-unsafe fn syscall1(number: u32, arg1: u32) -> i32 {
-    let result: i32;
-    unsafe {
-        asm!(
-            "int 0x80",
-            inlateout("eax") number => result,
-            in("ebx") arg1,
-            options(nostack),
-        );
-    }
-    result
-}
-
-#[inline]
-unsafe fn syscall2(number: u32, arg1: u32, arg2: u32) -> i32 {
-    let result: i32;
-    unsafe {
-        asm!(
-            "int 0x80",
-            inlateout("eax") number => result,
-            in("ebx") arg1,
-            in("ecx") arg2,
-            options(nostack),
-        );
-    }
-    result
-}
-
-#[inline]
-unsafe fn syscall3(number: u32, arg1: u32, arg2: u32, arg3: u32) -> i32 {
-    let result: i32;
-    unsafe {
-        asm!(
-            "int 0x80",
-            inlateout("eax") number => result,
-            in("ebx") arg1,
-            in("ecx") arg2,
-            in("edx") arg3,
-            options(nostack),
-        );
-    }
-    result
-}
+use std::os::popugos::syscall::{syscall1, syscall2, syscall3};
